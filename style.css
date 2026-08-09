@@ -1,0 +1,102 @@
+:root {
+    --primary-red: #d32f2f;
+    --deep-red: #8b0000;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Keeps the view strictly to one screen */
+    background: linear-gradient(315deg, #710000 3%, #d32f2f 38%, #ff4d4d 68%, #710000 98%);
+    background-size: 400% 400%;
+    animation: gradientFlow 15s ease infinite;
+    overflow: hidden; /* Prevent accidental scrolling */
+}
+
+@keyframes gradientFlow { 0% {background-position:0% 0%} 50% {background-position:100% 100%} 100% {background-position:0% 0%} }
+
+.main-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    width: 95%;
+    max-width: 1200px;
+}
+
+/* LEFT SIDE: Image + Quote */
+.left-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    animation: fadeIn 1s ease-out;
+}
+
+.image-box {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 40px; /* Rounded corners for image container */
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+}
+
+.hero-img {
+    width: 100%;
+    max-width: 380px; /* Sized to ensure no-scroll */
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.3));
+}
+
+.quote-box {
+    text-align: center;
+    color: white;
+}
+
+.quote-box h2 { font-size: 2rem; margin-bottom: 10px; }
+.quote-box p { font-size: 1.1rem; opacity: 0.8; }
+
+/* RIGHT SIDE: Card */
+.login-card {
+    flex: 0 0 440px; /* Large, fixed width */
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    animation: slideUp 0.8s ease-out;
+}
+
+.logo h1 { color: var(--primary-red); text-align: center; font-size: 2.2rem; }
+.logo p { color: #666; text-align: center; margin-bottom: 1.5rem; }
+
+.role-tabs { display: flex; background: #f0f0f0; border-radius: 12px; padding: 5px; margin-bottom: 1.5rem; }
+.tab-btn { flex: 1; padding: 12px; border: none; background: none; cursor: pointer; font-weight: 600; border-radius: 8px; transition: 0.3s; }
+.tab-btn.active { background: white; color: var(--primary-red); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+.input-group { margin-bottom: 1.2rem; }
+.input-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.85rem; }
+.input-group input, .select-field { width: 100%; padding: 13px; border: 2px solid #eee; border-radius: 12px; outline: none; transition: 0.3s; }
+.input-group input:focus { border-color: var(--primary-red); }
+
+.login-btn { width: 100%; padding: 15px; background: var(--primary-red); color: white; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+.login-btn:hover { background: var(--deep-red); transform: translateY(-2px); }
+
+.footer-links { text-align: center; margin-top: 1.2rem; }
+.footer-links a { color: var(--primary-red); text-decoration: none; font-weight: 600; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Responsive: Hide Left side if screen is too small */
+@media (max-width: 950px) {
+    .left-column { display: none; }
+    .login-card { width: 100%; max-width: 440px; }
+}

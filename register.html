@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeStream | Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="left-column">
+            <div class="image-box">
+                <img src="lifestream.png" alt="LifeStream Illustration" class="hero-img">
+            </div>
+            <div class="quote-box">
+                <h2>"Be the reason for someone's smile today."</h2>
+                <p>Registration takes less than 2 minutes.</p>
+            </div>
+        </div>
+
+        <div class="login-card">
+            <div class="logo">
+                <h1>Register</h1>
+                <p>Create your lifesaver account</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="name@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Blood Group</label>
+                    <select class="select-field">
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>O+</option><option>O-</option>
+                        <option>AB+</option><option>AB-</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="login-btn">Create Account</button>
+            </form>
+
+            <div class="footer-links">
+                <p>Already a member? <a href="index.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.location.href = "index.html"; 
+        });
+    </script>
+</body>
+</html>
